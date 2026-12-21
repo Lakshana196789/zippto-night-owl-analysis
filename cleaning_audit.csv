@@ -1,0 +1,8 @@
+step,count
+raw_rows,340249
+exact_duplicate_rows,1133
+raw_utc_rows_ending_Z,102224
+removed_duplicate_order_ids,3702
+test_rows_excluded,917
+clean_orders_total,335647
+clean_delivered_orders_all_16w,316981

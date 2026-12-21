@@ -1,0 +1,13 @@
+q,question,value,query
+Q1,"Delivered orders (16w, cleaned)",316981,SELECT COUNT(*) FROM orders_clean WHERE status='DELIVERED'
+Q2,Top city net GMV since launch,Bengaluru (32119888.75),SUM(delivered gmv) - ABS(SUM(refunded gmv)) GROUP BY city_clean
+Q3,Night order share since launch (%),16.89,AVG(CAST(is_night AS INT))*100 WHERE status='DELIVERED' AND since_launch
+Q4,AOV night vs day,Night 475.08 / Day 575.30,AVG(gmv) GROUP BY is_night
+Q5,On-time % night vs day,Night 80.31% / Day 66.58%,AVG(delivered_minutes <= promised_minutes)*100 GROUP BY is_night
+Q6,CM/order night vs day (incl. zero-order store-nights),Night -21.52 / Day 97.17,(SUM(order_cm_ex_store) - night_store_cost) / night_orders
+Q7,Worst city night CM/order,Hyderabad (-69.04),MIN((city_night_cm_ex - city_night_store_cost)/city_night_cnt)
+Q8,"Night repeat rate (>=2 orders, %)",85.72,AVG(night_orders >= 2)*100
+Q9,Refund GMV % night vs day,Night 3.71% / Day 1.66%,ABS(refund_gmv)/delivered_gmv*100 GROUP BY is_night
+Q10,Duplicate order_id rows removed,3702,COUNT(*) - COUNT(DISTINCT order_id) (after sort)
+Q11,Raw UTC rows (ending in Z),102224,COUNT(*) FROM orders_raw WHERE created_at LIKE '%Z'
+Q12,Experiment night orders/user lift (%),14.85,(mean_free_delivery - mean_control)/mean_control*100
